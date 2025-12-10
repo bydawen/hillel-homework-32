@@ -1,0 +1,50 @@
+.Header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1200px;
+  border: 1px solid white;
+  border-radius: 10px;
+  padding: 0 15px;
+}
+
+.auth-login {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  color: #fff;
+  padding: 10px 20px;
+  background: lightseagreen;
+  border-radius: 8px;
+  transition: all .3s ease-in-out;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    opacity: .75;
+  }
+}
+
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  span {
+    color: greenyellow;
+  }
+
+  button {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    color: #333;
+    background: tomato;
+  }
+}
+

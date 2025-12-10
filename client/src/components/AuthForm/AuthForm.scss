@@ -1,0 +1,103 @@
+.auth-form-holder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+
+    .hint {
+        display: flex;
+        gap: 12px;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: #888;
+        font-weight: normal;
+
+        b {
+            color: lightseagreen;
+        }
+    }
+}
+
+.auth-form {
+    background-color: #242424;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        input {
+            background-color: #121212;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+            &:focus {
+                border-color: #4facfe;
+                box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+            }
+
+            &::placeholder {
+                color: #555;
+            }
+
+            &.input-error {
+                background: tomato;
+                box-shadow: 0 0 0 3px rgba(tomato, 0.2); /* Червоне світіння */
+            }
+        }
+
+        .error {
+            text-align: left;
+            color: tomato;
+            font-size: 18px;
+            margin-top: 0.2rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+    }
+
+    button {
+        margin-top: 1rem;
+        padding: 12px;
+        background: linear-gradient(to right, lightseagreen 0%, lightseagreen 100%);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+
+        &:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
