@@ -1,9 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
+import { PRIORITIES_NUMBERS } from "../../common/priorities";
 
 const initialState = {
   data: [],
   loaded: false,
+  sortBy: null,
+  sortDirection: 'asc',
+  searchText: '',
 };
 
 /*
@@ -46,7 +50,32 @@ const tasksSlice = createSlice({
   reducers: {
     taskEdit: (state) => {
       state.loaded = false;
-    }
+    },
+    setSortType: (state, action) => {
+      if (state.sortBy === action.payload) {
+        if (state.sortDirection === 'asc') {
+          state.sortDirection = 'desc';
+        } else {
+          state.sortDirection = 'asc';
+        }
+      } else {
+        state.sortBy = action.payload;
+        state.sortDirection = 'asc';
+      }
+
+      state.sortBy = action.payload;
+
+      const checkSortDirection = state.sortDirection === 'asc' ? 1 : -1;
+
+      if (action.payload === 'priority') {
+        state.data.sort((a, b) => (PRIORITIES_NUMBERS[a.priority] - PRIORITIES_NUMBERS[b.priority]) * checkSortDirection);
+      } else {
+        state.data.sort((a, b) => a[action.payload].localeCompare(b[action.payload]) * checkSortDirection);
+      }
+    },
+    setSearchText: (state, action) => {
+      state.searchText = action.payload;
+    },
   },
   extraReducers: builder => {
     builder.addCase(getTasksAsync.fulfilled, (state, action) => {
@@ -76,5 +105,5 @@ const tasksSlice = createSlice({
   }
 })
 
-export const { taskEdit } = tasksSlice.actions;
+export const { taskEdit, setSortType, setSearchText } = tasksSlice.actions;
 export default tasksSlice.reducer;

@@ -1,0 +1,26 @@
+.TasksPage {
+  width: 1200px;
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  .ant-row {
+    width: 100%;
+  }
+}
+
+.search-holder {
+  margin: 25px 0 0;
+}
+
+.empty-title {
+  width: 100%;
+}
+
+.large-alert {
+  width: 100%;
+  padding: 20px;
+  font-weight: 700;
+  font-size: 22px;
+}

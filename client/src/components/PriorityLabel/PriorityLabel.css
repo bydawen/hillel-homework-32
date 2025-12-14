@@ -1,11 +1,15 @@
 .PriorityLabel_HIGH {
-  color: red;
+  background: red;
 }
 
 .PriorityLabel_MEDIUM {
-  color: orange;
+  background: orange;
 }
 
 .PriorityLabel_LOW {
-  color: blue;
+  background: blue;
+}
+
+.tag-text {
+  font-size: 14px;
 }

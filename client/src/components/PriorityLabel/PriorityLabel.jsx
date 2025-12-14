@@ -1,7 +1,10 @@
+import { Tag } from 'antd';
 import './PriorityLabel.css';
 
 export default function PriorityLabel({priority}) {
   return (
-    <strong className={'PriorityLabel_'+priority}>{priority}</strong>
+    <Tag className={'PriorityLabel_'+priority}>
+      <strong className="tag-text" >{priority}</strong>
+    </Tag>
   )
 }

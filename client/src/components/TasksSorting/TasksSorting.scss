@@ -1,0 +1,36 @@
+.sorting-holder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 25px 0 0;
+}
+
+.sorting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 15px;
+        border-radius: 8px;
+
+        &.active,
+        &.hover {
+            color: #333;
+            background: tomato;
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: none;
+        }
+    }
+}

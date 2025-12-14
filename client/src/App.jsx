@@ -1,15 +1,29 @@
 import { BrowserRouter } from 'react-router'
-import './App.css'
+import './App.scss'
 import Content from './components/Content/Content'
 import Header from './components/Header/Header'
+
+import { ConfigProvider, theme } from 'antd';
 
 function App() {
   return (
     <>
-      <BrowserRouter>
-        <Header />
-        <Content />
-      </BrowserRouter>
+      <ConfigProvider theme={{
+        algorithm: theme.darkAlgorithm,
+        token: {
+          colorPrimary: 'tomato',
+        },
+        components: {
+          Button: {
+            defaultHoverColor: 'colorPrimary',
+          }
+        },
+      }}>
+        <BrowserRouter>
+          <Header />
+          <Content />
+        </BrowserRouter>
+      </ConfigProvider>
     </>
   )
 }

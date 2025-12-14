@@ -1,0 +1,9 @@
+.TaskCard {
+  .ant-card-head-title {
+    text-align: left;
+  }
+
+  + .ant-ribbon .ant-ribbon-content {
+    font-weight: 700;
+  }
+}

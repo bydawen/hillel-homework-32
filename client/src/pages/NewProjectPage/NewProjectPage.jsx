@@ -1,15 +1,17 @@
-import { useEffect, useRef } from 'react';
-import './NewProjectPage.css';
+import { useEffect, useRef, useState } from 'react';
 import { PRIORITIES } from '../../common/priorities';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveProjectAsync, updateProjectAsync, projectsEdit } from '../../store/features/projects';
 import { useNavigate, useParams } from 'react-router';
 import { urls } from '../../common/menu';
+import { Button, Select } from 'antd';
+
+import './NewProjectPage.scss';
 
 export default function NewProjectPage() {
   const titleRef = useRef();
   const descriptionRef = useRef();
-  const priorityRef = useRef();
+  const [priority, setPriority] = useState(Object.keys(PRIORITIES)[0]);
   const navigate = useNavigate();
   const { projectId } = useParams();
 
@@ -21,7 +23,6 @@ export default function NewProjectPage() {
   const handleSave = () => {
     const title = titleRef.current.value;
     const description = descriptionRef.current.value;
-    const priority = priorityRef.current.value;
 
     if (projectId) {
       dispatch(updateProjectAsync({ id: projectId, title, description, priority }));
@@ -46,31 +47,36 @@ export default function NewProjectPage() {
     if (projectEdit) {
       titleRef.current.value = projectEdit.title;
       descriptionRef.current.value = projectEdit.description;
-      priorityRef.current.value = projectEdit.priority;
+      setPriority(projectEdit.priority);
     }
   }, [projectEdit]);
+
+  const priorityOptions = Object.entries(PRIORITIES).map(([value, label]) => ({value, label}));
 
   return (
     <div>
       <h1>
         {projectId ? `Edit ${projectEdit?.title} Project` : "Add new Project"}
       </h1>
-      <form>
-        <div>
+      <form className="create-form">
+        <div className="form-group">
           <input type="text" name="title" placeholder="Enter title" ref={titleRef} />
         </div>
-        <div>
+        <div className="form-group">
           <textarea name="description" placeholder="Enter description" ref={descriptionRef}></textarea>
         </div>
         <div>
-          <select name="priority" ref={priorityRef}>
-            {Object.entries(PRIORITIES).map(([key, value]) => (
-              <option key={key} value={key}>{value}</option>
-            ))}
-          </select>
+          <Select
+            style={{ width: 200 }}
+            options={priorityOptions}
+            value={priority}
+            onChange={setPriority}
+          />
         </div>
         <div>
-          <button type="button" onClick={handleSave}>Save</button>
+          <Button htmlType="button" onClick={handleSave}>
+            Save
+          </Button>
         </div>
       </form>
     </div>

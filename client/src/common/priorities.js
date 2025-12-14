@@ -1,5 +1,11 @@
 export const PRIORITIES = {
-  HIGH: 'High',
-  MEDIUM: 'Medium',
-  LOW: 'Low',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+};
+
+export const PRIORITIES_NUMBERS = {
+  [PRIORITIES.HIGH]: 3,
+  [PRIORITIES.MEDIUM]: 2,
+  [PRIORITIES.LOW]: 1,
 };
